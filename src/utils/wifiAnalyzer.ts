@@ -624,16 +624,30 @@ export async function scanBrowserConnectionSignals(): Promise<BrowserSignalSnaps
     const timer = window.setTimeout(() => controller.abort(), 4500);
     const startedAt = performance.now();
     try {
-      const res = await fetch('/api/health', {
-        method: 'GET',
-        cache: 'no-store',
-        signal: controller.signal,
-      });
-      probeLatencyMs = Math.max(1, Math.round(performance.now() - startedAt));
-      probeRedirected = Boolean(res.redirected);
-      if (res.ok && !res.redirected) {
-        const data = (await res.json()) as { status?: string };
-        probeOk = data?.status === 'ok';
+      const probeUrls = ['/api/health', '/cybersafe-probe.json'];
+      for (const probeUrl of probeUrls) {
+        const res = await fetch(probeUrl, {
+          method: 'GET',
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        probeLatencyMs = Math.max(1, Math.round(performance.now() - startedAt));
+        probeRedirected = Boolean(res.redirected);
+        if (probeRedirected) {
+          probeOk = false;
+          break;
+        }
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          const data = (await res.json()) as { status?: string };
+          if (data?.status === 'ok') {
+            probeOk = true;
+            break;
+          }
+        }
+        if (res.status !== 404) {
+          break;
+        }
       }
     } catch {
       probeLatencyMs = Math.max(1, Math.round(performance.now() - startedAt));
