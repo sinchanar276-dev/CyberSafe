@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public-safe user profile without PII such as email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the CyberSafe portal.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional Google profile avatar URL.",
+          "maxLength": 512
+        },
+        "role": {
+          "type": "string",
+          "description": "Application role assigned to the user.",
+          "enum": ["user", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated private user PII document containing email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address.",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when private record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when private record was last updated."
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "SavedScan": {
+      "title": "SavedScan",
+      "description": "Saved phishing URL or scam message analysis owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Safe deterministic or generated scan identifier.",
+          "minLength": 6,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching parent path and auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "scanType": {
+          "type": "string",
+          "description": "Type of inspection performed.",
+          "enum": ["url", "message"]
+        },
+        "targetSummary": {
+          "type": "string",
+          "description": "Truncated sanitized summary of inspected URL or message.",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "channel": {
+          "type": "string",
+          "description": "Channel code such as URL, SMS, WHATSAPP, or EMAIL.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9_\\-]{1,24}$"
+        },
+        "riskLevel": {
+          "type": "string",
+          "description": "Computed risk severity tier.",
+          "enum": ["low", "medium", "high"]
+        },
+        "score": {
+          "type": "integer",
+          "description": "Risk score from 0 to 100."
+        },
+        "findingsCount": {
+          "type": "integer",
+          "description": "Number of triggered risk indicators (0 to 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when scan was saved."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "scanType",
+        "targetSummary",
+        "channel",
+        "riskLevel",
+        "score",
+        "findingsCount",
+        "createdAt"
+      ]
+    },
+    "UserQuizProgress": {
+      "title": "UserQuizProgress",
+      "description": "User progress and best score across the 10-question cyber safety quiz.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching parent path and auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "currentIndex": {
+          "type": "integer",
+          "description": "Current question index (0 to 10)."
+        },
+        "answers": {
+          "type": "object",
+          "description": "Native map of question IDs (e.g., q1) to selected option index."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the current quiz attempt is completed."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest achieved score (0 to 10)."
+        },
+        "totalAttempts": {
+          "type": "integer",
+          "description": "Total completed quiz attempts."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when progress was last saved."
+        }
+      },
+      "required": [
+        "userId",
+        "currentIndex",
+        "answers",
+        "completed",
+        "bestScore",
+        "totalAttempts",
+        "updatedAt"
+      ]
+    },
+    "AdminRoleRecord": {
+      "title": "AdminRoleRecord",
+      "description": "Trusted admin role assignment record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID of the granted administrator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignedBy": {
+          "type": "string",
+          "description": "UID of the administrator who granted the role.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin record was created."
+        }
+      },
+      "required": ["uid", "assignedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public-safe user profile documents indexed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document (`info`) storing the user's verified email."
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/SavedScan" },
+      "description": "User-owned saved URL and message security scan history."
+    },
+    "/users/{userId}/quizProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/UserQuizProgress" },
+      "description": "User-owned cyber safety quiz progress document (`current`)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRoleRecord" },
+      "description": "Trusted administrator registry verified by security rules."
+    }
+  }
+}
