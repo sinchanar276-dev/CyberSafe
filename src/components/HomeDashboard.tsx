@@ -105,27 +105,20 @@ export function HomeDashboard({
       {/* Hero Section */}
       <section
         aria-labelledby="hero-heading"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
       >
         <CyberPanel
-          className="lg:col-span-7"
-          tag="CyberSafe"
-          coord="Local Analysis"
-          innerClassName="p-4 sm:p-8 lg:p-10 flex flex-col justify-between"
+          className="lg:col-span-8"
+          innerClassName="p-5 sm:p-8 lg:p-10 flex flex-col justify-between"
         >
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-mono font-semibold tracking-wide text-cyan-700 dark:text-[#00F0FF]">
-                {copy.hero.kicker}
-              </p>
-              <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400">
-                {copy.hero.statusActive}
-              </span>
-            </div>
+          <div className="space-y-4 sm:space-y-5">
+            <p className="text-xs font-mono font-semibold tracking-wide text-cyan-700 dark:text-[#00F0FF]">
+              {copy.hero.kicker}
+            </p>
 
             <h1
               id="hero-heading"
-              className="text-2xl sm:text-3xl lg:text-[2.5rem] font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.2] text-balance break-words"
+              className="text-2xl sm:text-3xl lg:text-[2.5rem] font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.18] text-balance break-words"
             >
               {copy.hero.title}
             </h1>
@@ -135,7 +128,7 @@ export function HomeDashboard({
             </p>
           </div>
 
-          <div className="pt-6 sm:pt-8 space-y-5 sm:space-y-6">
+          <div className="pt-6 sm:pt-8 space-y-5">
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <button
                 type="button"
@@ -149,49 +142,36 @@ export function HomeDashboard({
               <button
                 type="button"
                 onClick={() => onNavigate('message-analyzer')}
-                className="cyber-clip-sm inline-flex items-center justify-center gap-2 px-5 py-3 border border-cyan-600/50 dark:border-[#00F0FF]/60 bg-slate-50 hover:bg-cyan-50 dark:bg-[#0A0A12] dark:hover:bg-[#00F0FF]/10 text-slate-900 dark:text-[#00F0FF] font-display font-semibold tracking-wide text-xs sm:text-sm transition-colors duration-150 whitespace-normal sm:whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                className="cyber-clip-sm inline-flex items-center justify-center gap-2 px-5 py-3 border border-cyan-600/50 dark:border-[#00F0FF]/55 bg-slate-50 hover:bg-cyan-50 dark:bg-[#0A0A12] dark:hover:bg-[#00F0FF]/10 text-slate-900 dark:text-[#00F0FF] font-display font-semibold tracking-wide text-xs sm:text-sm transition-colors duration-150 whitespace-normal sm:whitespace-nowrap text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
               >
                 <span>{copy.hero.secondaryCta}</span>
               </button>
             </div>
 
-            <div className="h-1.5 w-full cyber-hazard-stripe opacity-75" aria-hidden="true" />
-
-            <div className="text-xs font-mono text-slate-500 dark:text-slate-400 space-y-1">
-              <div className="font-semibold tracking-wide text-slate-800 dark:text-[#FCEE0A]">
+            <div className="pt-4 border-t border-slate-200/70 dark:border-white/10 text-xs font-mono text-slate-500 dark:text-slate-400 space-y-1">
+              <div className="text-slate-600 dark:text-slate-400">
                 {copy.hero.audienceLabel}
               </div>
-              <div>{copy.hero.audienceList}</div>
+              <div className="text-slate-500 dark:text-slate-500">{copy.hero.audienceList}</div>
             </div>
           </div>
         </CyberPanel>
 
         <CyberPanel
-          className="lg:col-span-5 min-h-[210px] sm:min-h-[280px]"
-          tag="Security Shield"
-          coord="Active"
-          innerClassName="p-0 flex flex-col"
+          className="lg:col-span-4 min-h-[200px] sm:min-h-[260px]"
+          innerClassName="p-0 flex flex-col h-full"
         >
-          <div className="relative flex-1 min-h-[210px] sm:min-h-[280px] bg-[#0A0A12] overflow-hidden">
+          <div className="relative flex-1 min-h-[200px] sm:min-h-[260px] bg-[#0A0A12] overflow-hidden">
             <SafeIllustration
               src="/src/assets/images/hero_cybersafe_shield_1795614747669.jpg"
               alt="CyberSafe protective shield guarding laptop, smartphone, and digital padlock"
               fallbackTitle="CyberSafe Digital Defense Overview"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover opacity-85"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A0A12] via-[#0A0A12]/70 to-transparent p-5 flex items-end justify-between gap-4">
-              <div className="space-y-1">
-                <div className="text-[11px] font-mono tracking-wide text-[#00F0FF]">
-                  {copy.hero.telemetryTag}
-                </div>
-                <div className="text-sm font-display font-bold text-white">
-                  {copy.hero.telemetryTitle}
-                </div>
-              </div>
-              <span className="text-xs font-mono text-[#FCEE0A] tabular-nums shrink-0">
-                {copy.hero.telemetryModules}
-              </span>
-            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A12]/65 via-transparent to-[#0A0A12]/25"
+            />
           </div>
         </CyberPanel>
       </section>
@@ -241,7 +221,7 @@ export function HomeDashboard({
                   <button
                     type="button"
                     onClick={() => onNavigate(mod.id)}
-                    className="cyber-cta-clip inline-flex items-center gap-2 px-4 py-2 bg-[#FCEE0A] hover:bg-[#ffe938] text-[#0A0A12] font-display font-bold text-xs tracking-wide transition-transform active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                    className="cyber-clip-sm inline-flex items-center gap-2 px-4 py-2.5 border border-cyan-600/40 dark:border-[#00F0FF]/35 bg-cyan-50/70 hover:bg-cyan-100/90 dark:bg-[#00F0FF]/8 dark:hover:bg-[#00F0FF]/18 text-cyan-800 dark:text-[#00F0FF] font-display font-semibold text-xs tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
                   >
                     <span>{copy.dashboard.openTool}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -311,7 +291,7 @@ export function HomeDashboard({
                 <button
                   type="button"
                   onClick={() => onNavigate(pillar.target)}
-                  className="inline-flex items-center gap-1.5 text-xs font-display font-bold tracking-wide text-cyan-700 dark:text-[#FCEE0A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                  className="inline-flex items-center gap-1.5 text-xs font-display font-bold tracking-wide text-cyan-700 dark:text-[#00F0FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
                 >
                   <span>
                     {copy.dashboard.explorePrefix} {navLabelByTarget[pillar.target]}

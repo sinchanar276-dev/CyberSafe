@@ -414,7 +414,7 @@ export const TRANSLATIONS: Record<Language, TranslationCopy> = {
       statusActive: 'LOCAL SHIELD ACTIVE',
       title: 'Verify Suspicious Links, Messages & Wi-Fi Before You Tap',
       subtitle:
-        'Check phishing URLs, analyze scam SMS or WhatsApp messages, test password strength, audit public Wi-Fi, and access India’s official 1930 cybercrime helpline in seconds.',
+        'Paste any suspicious link or message to inspect hidden scam signals safely inside your browser—nothing is ever opened or uploaded.',
       primaryCta: 'Check a Suspicious Link',
       secondaryCta: 'Analyze a Scam Message',
       audienceLabel: 'Built for everyday protection across India',
@@ -844,7 +844,7 @@ export const TRANSLATIONS: Record<Language, TranslationCopy> = {
       statusActive: 'लोकल शील्ड सक्रिय',
       title: 'क्लिक करने से पहले संदिग्ध लिंक, संदेश और Wi-Fi की जांच करें',
       subtitle:
-        'फ़िशिंग लिंक जांचें, नकली SMS/WhatsApp संदेश पहचानें, पासवर्ड की मजबूती परखें, पब्लिक Wi-Fi जांचें और भारत की आधिकारिक 1930 साइबर हेल्पलाइन तुरंत पाएं।',
+        'किसी भी संदिग्ध लिंक या संदेश को पेस्ट करें और बिना खोले अपने ब्राउज़र में ही सुरक्षित रूप से धोखाधड़ी के संकेतों की जांच करें।',
       primaryCta: 'संदिग्ध लिंक जांचें',
       secondaryCta: 'संदिग्ध संदेश जांचें',
       audienceLabel: 'भारत में हर नागरिक की दैनिक सुरक्षा के लिए',
@@ -1269,7 +1269,7 @@ export const TRANSLATIONS: Record<Language, TranslationCopy> = {
       statusActive: 'ಸ್ಥಳೀಯ ರಕ್ಷಣೆ ಸಕ್ರಿಯ',
       title: 'ಟ್ಯಾಪ್ ಮಾಡುವ ಮೊದಲು ಅನುಮಾನಾಸ್ಪದ ಲಿಂಕ್, ಸಂದೇಶ ಮತ್ತು Wi-Fi ಪರಿಶೀಲಿಸಿ',
       subtitle:
-        'ಫಿಶಿಂಗ್ ಲಿಂಕ್‌ಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ, ನಕಲಿ SMS/WhatsApp ಸಂದೇಶಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಿ, ಪಾಸ್‌ವರ್ಡ್ ಬಲ ಪರೀಕ್ಷಿಸಿ, ಸಾರ್ವಜನಿಕ Wi-Fi ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಭಾರತದ ಅಧಿಕೃತ 1930 ಸೈಬರ್ ಸಹಾಯವಾಣಿಯನ್ನು ತಕ್ಷಣ ಸಂಪರ್ಕಿಸಿ.',
+        'ಯಾವುದೇ ಅನುಮಾನಾಸ್ಪದ ಲಿಂಕ್ ಅಥವಾ ಸಂದೇಶವನ್ನು ಪೇಸ್ಟ್ ಮಾಡಿ, ಅದನ್ನು ತೆರೆಯದೆಯೇ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೇ ಸುರಕ್ಷಿತವಾಗಿ ವಂಚನೆಯ ಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
       primaryCta: 'ಅನುಮಾನಾಸ್ಪದ ಲಿಂಕ್ ಪರಿಶೀಲಿಸಿ',
       secondaryCta: 'ಸಂದೇಶವನ್ನು ವಿಶ್ಲೇಷಿಸಿ',
       audienceLabel: 'ಭಾರತದ ಪ್ರತಿಯೊಬ್ಬರ ದೈನಂದಿನ ಡಿಜಿಟಲ್ ಸುರಕ್ಷತೆಗಾಗಿ',

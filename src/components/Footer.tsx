@@ -1,4 +1,3 @@
-import { ShieldCheck } from 'lucide-react';
 import type { ActiveView } from '../types/cybersafe';
 import type { TranslationCopy } from '../data/translations';
 
@@ -14,10 +13,12 @@ export function Footer({ onNavigate, copy }: FooterProps) {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-start">
           <div className="space-y-3">
-            <div className="flex items-center gap-2 font-display font-bold text-lg tracking-wide text-slate-900 dark:text-white">
-              <ShieldCheck
-                className="w-5 h-5 text-cyan-700 dark:text-[#00F0FF]"
-                aria-hidden="true"
+            <div className="flex items-center gap-2.5 font-display font-bold text-lg tracking-wide text-slate-900 dark:text-white">
+              <img
+                src="/src/assets/images/cybersafe_logo_mark_1797351867240.jpg"
+                alt="CyberSafe logo"
+                referrerPolicy="no-referrer"
+                className="w-7 h-7 cyber-clip-sm object-cover border border-cyan-600/45 dark:border-[#00F0FF]/55 bg-[#0A0A12] shrink-0"
               />
               <span>CyberSafe</span>
             </div>

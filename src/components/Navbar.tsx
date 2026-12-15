@@ -6,7 +6,6 @@ import {
   Menu,
   Moon,
   PhoneCall,
-  ShieldCheck,
   Sun,
   X,
 } from 'lucide-react';
@@ -63,9 +62,11 @@ export function Navbar({
           onClick={() => handleSelect('home')}
           className="inline-flex items-center gap-1.5 sm:gap-2 h-9 text-slate-900 dark:text-white font-display font-extrabold text-sm sm:text-xl tracking-wide whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
         >
-          <ShieldCheck
-            className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-700 dark:text-[#00F0FF] shrink-0"
-            aria-hidden="true"
+          <img
+            src="/src/assets/images/cybersafe_logo_mark_1797351867240.jpg"
+            alt="CyberSafe logo"
+            referrerPolicy="no-referrer"
+            className="w-7 h-7 sm:w-8 sm:h-8 cyber-clip-sm object-cover border border-cyan-600/45 dark:border-[#00F0FF]/55 bg-[#0A0A12] shrink-0"
           />
           <span>CyberSafe</span>
         </button>
@@ -137,8 +138,8 @@ export function Navbar({
             onClick={() => handleSelect('account')}
             className={`hidden sm:inline-flex cyber-clip-sm items-center justify-center gap-1.5 h-9 px-2.5 lg:px-3 border text-xs font-semibold max-w-[124px] lg:max-w-[155px] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
               activeView === 'account'
-                ? 'border-[#FCEE0A] bg-[#FCEE0A] text-[#0A0A12]'
-                : 'bg-slate-50 dark:bg-[#101322] border-slate-300 dark:border-[#00F0FF]/40 text-slate-800 dark:text-[#00F0FF] hover:border-cyan-600 dark:hover:border-[#FCEE0A]'
+                ? 'border-cyan-600 bg-cyan-600 text-white dark:border-[#00F0FF] dark:bg-[#00F0FF] dark:text-[#0A0A12]'
+                : 'bg-slate-50 dark:bg-[#101322] border-slate-300 dark:border-[#00F0FF]/40 text-slate-800 dark:text-[#00F0FF] hover:border-cyan-600 dark:hover:border-[#00F0FF]'
             }`}
           >
             <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -153,10 +154,10 @@ export function Navbar({
           <button
             type="button"
             onClick={() => handleSelect('emergency')}
-            className={`cyber-cta-clip inline-flex items-center justify-center h-8 sm:h-9 px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-display font-bold tracking-wide whitespace-nowrap max-w-[112px] sm:max-w-[140px] lg:max-w-none shrink-0 transition-transform duration-150 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
+            className={`cyber-cta-clip inline-flex items-center justify-center h-8 sm:h-9 px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-display font-bold tracking-wide whitespace-nowrap max-w-[112px] sm:max-w-[140px] lg:max-w-none shrink-0 transition-colors duration-150 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
               activeView === 'emergency'
-                ? 'bg-[#FF003C] text-white'
-                : 'bg-[#FCEE0A] hover:bg-[#ffe938] text-[#0A0A12]'
+                ? 'bg-[#B8002B] text-white ring-2 ring-rose-300 dark:ring-white/80'
+                : 'bg-[#D90033] hover:bg-[#b8002b] dark:bg-[#E10035] dark:hover:bg-[#c2002d] text-white'
             }`}
           >
             <span className="truncate">{copy.nav.emergencyCta}</span>
@@ -192,7 +193,7 @@ export function Navbar({
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative inline-flex items-center h-full px-1 text-[13px] font-semibold tracking-wide whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
                     isActive
-                      ? 'text-cyan-700 dark:text-[#FCEE0A]'
+                      ? 'text-cyan-700 dark:text-[#00F0FF]'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-[#00F0FF]'
                   }`}
                 >
@@ -200,7 +201,7 @@ export function Navbar({
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 right-0 bottom-0 h-0.5 bg-cyan-600 dark:bg-[#FCEE0A]"
+                      className="absolute left-0 right-0 bottom-0 h-0.5 bg-cyan-600 dark:bg-[#00F0FF]"
                     />
                   )}
                 </button>
@@ -222,7 +223,7 @@ export function Navbar({
                 onClick={() => handleSelect(item.id)}
                 className={`w-full text-left px-3 py-2.5 text-sm font-semibold tracking-wide transition-colors cyber-clip-sm ${
                   isActive
-                    ? 'bg-cyan-50 text-cyan-800 dark:bg-[#00F0FF]/15 dark:text-[#FCEE0A]'
+                    ? 'bg-cyan-50 text-cyan-800 dark:bg-[#00F0FF]/15 dark:text-[#00F0FF]'
                     : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
                 }`}
               >
@@ -250,7 +251,7 @@ export function Navbar({
               onClick={() => handleSelect('account')}
               className={`w-full flex items-center gap-2 px-3 py-2.5 text-sm font-semibold cyber-clip-sm ${
                 activeView === 'account'
-                  ? 'bg-[#FCEE0A] text-[#0A0A12]'
+                  ? 'bg-cyan-600 text-white dark:bg-[#00F0FF] dark:text-[#0A0A12]'
                   : 'text-slate-700 dark:text-[#00F0FF] hover:bg-slate-100 dark:hover:bg-slate-800/70'
               }`}
             >
