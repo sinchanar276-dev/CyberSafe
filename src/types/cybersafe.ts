@@ -62,6 +62,50 @@ export interface UrlCheckHistoryItem {
   checkedAt: string;
 }
 
+export interface MlFeatureContribution {
+  feature: string;
+  weight: number;
+  contribution: number;
+}
+
+export interface MlAssessment {
+  probability: number;
+  percent: number;
+  label: 'suspicious' | 'benign';
+  modelName: string;
+  topSignals: MlFeatureContribution[];
+}
+
+export interface MlConfusionMatrix {
+  tp: number;
+  fp: number;
+  tn: number;
+  fn: number;
+}
+
+export interface MlMetricsSummary {
+  accuracy: number;
+  precision: number;
+  recall: number;
+  f1Score: number;
+  falsePositiveRate: number;
+  rocAuc: number;
+  confusionMatrix: MlConfusionMatrix;
+}
+
+export interface MlModelBenchmark {
+  datasetSize: number;
+  trainSize: number;
+  testSize: number;
+  positiveSamples: number;
+  negativeSamples: number;
+  vocabSize?: number;
+  crossVal5FoldF1: number;
+  baselineRuleEngine: MlMetricsSummary;
+  logisticRegression: MlMetricsSummary;
+  topFeatures: Array<{ feature: string; weight: number }>;
+}
+
 export interface UrlAnalysisResult {
   rawInput: string;
   normalizedUrl: string;
@@ -73,6 +117,8 @@ export interface UrlAnalysisResult {
   subdomainCount: number;
   urlLength: number;
   score: number;
+  ruleScore?: number;
+  mlAssessment?: MlAssessment;
   riskLevel: RiskLevel;
   findings: UrlRuleFinding[];
   passedChecks: string[];
@@ -105,6 +151,8 @@ export interface MessageAnalysisResult {
   wordCount: number;
   charCount: number;
   score: number;
+  ruleScore?: number;
+  mlAssessment?: MlAssessment;
   riskLevel: RiskLevel;
   indicators: MessageIndicatorHit[];
   highlights: TextHighlightSpan[];

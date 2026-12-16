@@ -1,0 +1,151 @@
+{
+  "url": {
+    "datasetSize": 160,
+    "trainSize": 120,
+    "testSize": 40,
+    "positiveSamples": 80,
+    "negativeSamples": 80,
+    "crossVal5FoldF1": 0.9867,
+    "baselineRuleEngine": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1Score": 1.0,
+      "falsePositiveRate": 0.0,
+      "rocAuc": 1.0,
+      "confusionMatrix": {
+        "tp": 20,
+        "fp": 0,
+        "tn": 20,
+        "fn": 0
+      }
+    },
+    "logisticRegression": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1Score": 1.0,
+      "falsePositiveRate": 0.0,
+      "rocAuc": 1.0,
+      "confusionMatrix": {
+        "tp": 20,
+        "fp": 0,
+        "tn": 20,
+        "fn": 0
+      }
+    },
+    "topFeatures": [
+      {
+        "feature": "is_shortener",
+        "weight": 1.6127
+      },
+      {
+        "feature": "hyphen_count_norm",
+        "weight": 1.5409
+      },
+      {
+        "feature": "has_high_risk_tld",
+        "weight": 1.5302
+      },
+      {
+        "feature": "is_known_official_domain",
+        "weight": -1.2274
+      },
+      {
+        "feature": "suspicious_kw_count_norm",
+        "weight": 1.0491
+      },
+      {
+        "feature": "is_explicit_http",
+        "weight": 0.8521
+      },
+      {
+        "feature": "suspicious_kw_in_host",
+        "weight": 0.8206
+      },
+      {
+        "feature": "has_brand_unofficial",
+        "weight": 0.8009
+      }
+    ]
+  },
+  "message": {
+    "datasetSize": 120,
+    "trainSize": 90,
+    "testSize": 30,
+    "positiveSamples": 60,
+    "negativeSamples": 60,
+    "vocabSize": 120,
+    "crossVal5FoldF1": 0.832,
+    "baselineRuleEngine": {
+      "accuracy": 0.8667,
+      "precision": 0.8667,
+      "recall": 0.8667,
+      "f1Score": 0.8667,
+      "falsePositiveRate": 0.1333,
+      "rocAuc": 0.9467,
+      "confusionMatrix": {
+        "tp": 13,
+        "fp": 2,
+        "tn": 13,
+        "fn": 2
+      }
+    },
+    "logisticRegression": {
+      "accuracy": 0.9667,
+      "precision": 1.0,
+      "recall": 0.9333,
+      "f1Score": 0.9655,
+      "falsePositiveRate": 0.0,
+      "rocAuc": 0.9867,
+      "confusionMatrix": {
+        "tp": 14,
+        "fp": 0,
+        "tn": 15,
+        "fn": 1
+      }
+    },
+    "topFeatures": [
+      {
+        "feature": "meta_has_url",
+        "weight": 1.5351
+      },
+      {
+        "feature": "meta_imperative_action",
+        "weight": 1.2685
+      },
+      {
+        "feature": "immediately",
+        "weight": 1.1062
+      },
+      {
+        "feature": "rs",
+        "weight": 1.0018
+      },
+      {
+        "feature": "rs___num__",
+        "weight": 1.0018
+      },
+      {
+        "feature": "meta_has_risky_url",
+        "weight": 0.8433
+      },
+      {
+        "feature": "meta_protective_warning",
+        "weight": -0.8385
+      },
+      {
+        "feature": "department",
+        "weight": 0.8151
+      },
+      {
+        "feature": "be",
+        "weight": 0.7269
+      },
+      {
+        "feature": "meta_exclamation_density",
+        "weight": 0.6808
+      }
+    ]
+  }
+}

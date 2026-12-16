@@ -5,6 +5,7 @@ import type {
   RiskLevel,
   TextHighlightSpan,
 } from '../types/cybersafe';
+import { predictMessageMl } from './mlInference';
 
 interface RulePattern {
   id: string;
@@ -239,8 +240,10 @@ export function analyzeScamMessage(
     });
   }
 
+  const mlAssessment = predictMessageMl(trimmed);
   const rawScore = indicators.reduce((sum, item) => sum + item.points, 0);
-  const score = Math.min(100, rawScore);
+  const ruleScore = Math.min(100, rawScore);
+  const score = Math.min(100, Math.round(0.45 * ruleScore + 0.55 * mlAssessment.percent));
 
   let riskLevel: RiskLevel = 'low';
   if (score >= 55) {
@@ -264,7 +267,7 @@ export function analyzeScamMessage(
     );
   } else {
     recommendedActions.push(
-      'No common scam phrases were detected by our rule-based checks.',
+      'No common scam phrases or high-probability fraud patterns were flagged.',
       'Still verify the sender’s address or phone number if money, personal data, or a login is requested.',
       'Remember that newly crafted scams may use polite, ordinary wording without classic trigger phrases.'
     );
@@ -276,6 +279,8 @@ export function analyzeScamMessage(
     wordCount: words,
     charCount: trimmed.length,
     score,
+    ruleScore,
+    mlAssessment,
     riskLevel,
     indicators,
     highlights: mergeHighlights(rawHighlights),

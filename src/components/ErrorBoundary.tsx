@@ -15,12 +15,12 @@ function parseFriendlyErrorMessage(raw: string): string {
     const parsed = JSON.parse(raw) as { error?: string; operationType?: string };
     if (parsed && typeof parsed.error === 'string') {
       if (parsed.error.toLowerCase().includes('quota exceeded')) {
-        return 'Daily free-tier Firestore quota exceeded. Quota resets tomorrow.';
+        return 'Daily cloud save limit reached. Please try again tomorrow.';
       }
       if (parsed.error.toLowerCase().includes('permission')) {
-        return 'Cloud database permission check blocked this action. Please make sure you are signed in with a verified Google account.';
+        return 'Account permission check blocked this action. Please make sure you are signed in with your Google account.';
       }
-      return parsed.error;
+      return 'Unable to complete this account action right now. Please try again.';
     }
   } catch {
     // non-JSON error

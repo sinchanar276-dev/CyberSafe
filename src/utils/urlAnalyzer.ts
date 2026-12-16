@@ -1,4 +1,5 @@
 import type { RiskLevel, UrlAnalysisResult, UrlRuleFinding } from '../types/cybersafe';
+import { predictUrlMl } from './mlInference';
 
 const SHORTENER_DOMAINS = new Set([
   'bit.ly',
@@ -533,7 +534,31 @@ export function analyzeUrl(rawInput: string): UrlAnalysisResult {
   }
 
   const rawScore = findings.reduce((sum, item) => sum + item.points, 0);
-  const score = Math.min(100, rawScore);
+  const ruleScore = Math.min(100, rawScore);
+  const isKnownOfficialDomain = LEGITIMATE_BRAND_DOMAINS.has(rootDomain);
+  const mlAssessment = predictUrlMl({
+    trimmedUrl: trimmed,
+    hostname,
+    subdomainDepth,
+    hyphenCount,
+    hasIp: isIpv4(hostname) || isIpv6(hostname) || isNumericOrHexIp(hostname),
+    hasAt: trimmed.includes('@') || parsed.username !== '' || parsed.password !== '',
+    hasPunycode: punyLabels.length > 0 || hasNonAscii,
+    isExplicitHttp: hasExplicitScheme && parsed.protocol === 'http:',
+    isShortener: SHORTENER_DOMAINS.has(hostname) || SHORTENER_DOMAINS.has(rootDomain),
+    hasHighRiskTld: HIGH_RISK_TLDS.has(tld),
+    hasTyposquat: Boolean(typoHit && !isKnownOfficialDomain),
+    hasBrandUnofficial: Boolean(impersonatedBrand && !typoHit),
+    matchedKeywordCount: matchedKeywords.length,
+    keywordInHost: matchedKeywords.some((kw) => hostname.includes(kw)),
+    hasNonStandardPort: Boolean(parsed.port && !['80', '443'].includes(parsed.port)),
+    hasDoubleSlash: parsed.pathname.includes('//'),
+    hasExecutableExt: /\.(apk|exe|scr|bat|msi|dmg|iso|vbs)(\?|$)/i.test(parsed.pathname),
+    encodedCount: encodedMatches.length,
+    isKnownOfficialDomain,
+  });
+
+  const score = Math.min(100, Math.round(0.45 * ruleScore + 0.55 * mlAssessment.percent));
 
   let riskLevel: RiskLevel = 'low';
   if (score >= 55) {
@@ -557,7 +582,7 @@ export function analyzeUrl(rawInput: string): UrlAnalysisResult {
     );
   } else {
     precautions.push(
-      'No major structural phishing patterns were triggered by our rule-based checks.',
+      'No major structural phishing patterns were triggered by our rule-based and ML checks.',
       'Even low-risk URLs can still host newly created scams—always verify the sender and page content before sharing sensitive details.',
       'Look for the browser padlock and confirm the exact spelling of the domain.'
     );
@@ -573,6 +598,8 @@ export function analyzeUrl(rawInput: string): UrlAnalysisResult {
     subdomainCount: subdomainDepth,
     urlLength: trimmed.length,
     score,
+    ruleScore,
+    mlAssessment,
     riskLevel,
     findings,
     passedChecks,

@@ -174,7 +174,7 @@ export function SecurityPortal({
       onAdminAuthenticated(data.token, data.user);
       setStatusMessage(
         isUnclaimed
-          ? 'Administrator passcode claimed and hashed on server.'
+          ? 'Administrator passcode saved.'
           : 'Administrator session verified.'
       );
     } catch {
@@ -201,15 +201,8 @@ export function SecurityPortal({
         </p>
       </div>
 
-      {/* Security Safeguards Banner */}
-      <div className="cyber-clip-sm border border-emerald-500/45 dark:border-emerald-400/45 bg-emerald-50/70 dark:bg-emerald-500/10 px-3 sm:px-4 py-3 text-xs font-mono text-slate-800 dark:text-slate-100 flex flex-wrap items-center gap-x-6 gap-y-2 break-words">
-        <span>{copy.account.bannerToken}</span>
-        <span>{copy.account.bannerHash}</span>
-        <span>{copy.account.bannerDb}</span>
-      </div>
-
       {!currentUser ? (
-        <CyberPanel tag="Account Access" coord="Firebase Protected">
+        <CyberPanel tag="Account Access" coord="Private Account">
           <div className="space-y-6">
             {showAdminAccess && (
               <div className="flex flex-wrap gap-2">
@@ -274,7 +267,7 @@ export function SecurityPortal({
                 ) : (
                   <p className="text-xs font-mono text-slate-600 dark:text-slate-300">
                     {copy.account.authModeLabel}{' '}
-                    {adminStatus?.mode === 'env' ? 'SERVER ENV SECRET' : 'CLAIMED SCRYPT HASH'}
+                    {adminStatus?.mode === 'env' ? 'Server Configured' : 'Passcode Active'}
                   </p>
                 )}
 
@@ -410,9 +403,9 @@ export function SecurityPortal({
             </div>
           </CyberPanel>
 
-          {/* Real-time Cloud Firestore Scan History */}
+          {/* Saved Scan History */}
           {isFirebaseSession && (
-            <CyberPanel tag="Cloud Firestore Scans" coord={`${savedScans.length}`}>
+            <CyberPanel tag="Saved Checks" coord={`${savedScans.length}`}>
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                   <div className="min-w-0">
@@ -479,7 +472,7 @@ export function SecurityPortal({
               <CyberPanel
                 variant="danger"
                 tag="Admin Overview"
-                coord={adminOverview.environmentStatus.nodeEnv}
+                coord="Protected"
               >
                 <div className="space-y-6">
                   <div className="flex items-center gap-2">
@@ -519,7 +512,7 @@ export function SecurityPortal({
                         {copy.account.adminModeLabel}
                       </div>
                       <div className="text-sm font-mono font-bold text-slate-900 dark:text-[#FCEE0A] mt-2">
-                        {adminOverview.environmentStatus.adminPasscodeMode}
+                        Protected
                       </div>
                     </div>
                   </div>

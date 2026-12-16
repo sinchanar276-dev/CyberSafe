@@ -1,0 +1,121 @@
+channel,text,label,category
+sms,"Your A/c XX4821 is debited by INR 450.00 on 15-Dec via UPI Ref 43501829102. If not done by you, call 1800112211 immediately.",0,benign_bank_alert
+sms,"INR 12,500.00 credited to A/c XX9104 on 14-Dec by NEFT from ACME TECH PVT LTD. Available Bal: INR 48,320.50.",0,benign_bank_alert
+sms,"Thank you for using your HDFC Bank Card ending 3319 for INR 1,299 at Apollo Pharmacy. Never share your OTP or PIN with anyone.",0,benign_bank_alert
+sms,"Dear Customer, 582910 is your OTP for netbanking login. Do NOT share this OTP with anyone including bank staff or customer care.",0,benign_otp_notice
+sms,"BlueDart: Your shipment AWB 774291045 is out for delivery today. Delivery code is 4921. Please share it only with the courier at your doorstep.",0,benign_delivery
+sms,"India Post: Article EW829104512IN has been delivered at Bengaluru GPO on 15-Dec at 14:22 hrs.",0,benign_delivery
+sms,"IRCTC: PNR 4829104821 Train 12628 KARNATAKA EXP confirmed. Coach B3 Berth 42. Happy Journey.",0,benign_travel
+sms,"IndiGo: Web check-in is open for flight 6E-512 BLR-DEL tomorrow at 07:15 AM. Manage booking inside the IndiGo app.",0,benign_travel
+whatsapp,"Hi Mom, reached office safely. Will pick up groceries on the way back around 7 PM.",0,benign_personal
+whatsapp,"Hey team, please share your slides for tomorrow's 10 AM sprint review in the shared folder.",0,benign_work
+whatsapp,"Reminder: Your dental appointment at SmileCare Clinic is scheduled for Saturday at 11:30 AM. Reply YES to confirm.",0,benign_appointment
+whatsapp,"Society Notice: Water tank cleaning is scheduled tomorrow from 10 AM to 1 PM. Please store water in advance.",0,benign_community
+email,"Your monthly electricity bill for November 2026 is INR 1,420. Due date: 28-Dec-2026. Pay via your official BESCOM portal or UPI app.",0,benign_utility
+email,"GitHub: A new SSH key was added to your account. If this was you, no further action is needed.",0,benign_security_notice
+email,"Coursera: Congratulations on completing Week 3 of Applied Data Science! Continue to Module 4 at your convenience.",0,benign_education
+email,"Amazon.in: Your order #408-9182736-1129304 for USB-C Hub has been shipped and will arrive by Thursday.",0,benign_ecommerce
+sms,"UPI Mandate created for INR 199/month towards Spotify India. Manage mandates anytime inside your official UPI app.",0,benign_upi
+sms,"Your Aadhaar PVC card request SRN 9102938471 has been dispatched via Speed Post. Track status on myaadhaar.uidai.gov.in.",0,benign_gov
+whatsapp,"Happy Birthday! Wishing you great health and success this year. Let's catch up over coffee this weekend.",0,benign_personal
+whatsapp,"Can you bring the textbook notes to the library after lunch? Thanks!",0,benign_personal
+email,"Weekly Digest: Top 5 cybersecurity tips for families—enable 2FA, review app permissions, and verify unknown links.",0,benign_newsletter
+sms,"Airtel: Your monthly postpaid bill of INR 589 is generated. View bill details inside the Airtel Thanks app.",0,benign_telecom
+sms,"EPFO: Monthly PF contribution for November 2026 has been credited to your UAN passbook. Check anytime on the official UMANG app.",0,benign_gov
+email,"Zoom Invitation: Weekly Project Sync at 4:00 PM IST. Join directly from your Zoom desktop client.",0,benign_work
+whatsapp,"Please check the attached grocery list before leaving the supermarket: milk, bread, apples, rice.",0,benign_personal
+sms,"BESCOM: Scheduled maintenance in Indiranagar Sector 2 on Sunday 9 AM to 12 PM. Regret the inconvenience.",0,benign_utility
+email,"Your flight e-ticket itinerary for Mumbai to Bengaluru is ready. Check terminal details inside your airline app.",0,benign_travel
+sms,"HDFC Bank: Never enter your UPI PIN to receive money or refunds. UPI PIN is only required to authorize outgoing payments.",0,benign_awareness
+whatsapp,"Thanks for sending the notes! I finished reviewing sections 1 and 2 and will add comments tonight.",0,benign_work
+email,"NPTEL: Exam registration for Jan 2027 semester closes on 18-Jan. Log in through the official SWAYAM portal to submit.",0,benign_education
+sms,"Axis Bank: Your cheque #004912 for INR 8,000 has cleared today.",0,benign_bank_alert
+sms,"Flipkart: Your order for Mechanical Keyboard has been delivered. Rate your experience inside the Flipkart app.",0,benign_ecommerce
+whatsapp,"Meeting moved from 3:00 PM to 3:30 PM in Conference Room B.",0,benign_work
+email,"Invoice Receipt: Thank you for renewing your annual cloud backup subscription. No action is required from your side.",0,benign_receipt
+sms,"Kotak Bank: Your Fixed Deposit #FD89201 matures on 30-Dec-2026. Manage maturity instructions via Kotak Mobile Banking.",0,benign_bank_alert
+whatsapp,"Doctor's clinic called to confirm your blood test fasting slot at 8:00 AM tomorrow.",0,benign_appointment
+email,"University Library: Your borrowed book 'Introduction to Statistical Learning' is due in 3 days. Renew via library portal.",0,benign_education
+sms,"Indian Railways: Train 12007 Shatabdi Express is running on time. Platform 1 at KSR Bengaluru.",0,benign_travel
+whatsapp,"Bro, send me the photo from yesterday's college fest when you get free.",0,benign_personal
+email,"Quarterly Account Statement for Oct-Dec 2026 is now available inside your official netbanking inbox.",0,benign_bank_alert
+sms,"Your FASTag wallet was recharged with INR 500 via BHIM UPI. Current balance: INR 780.",0,benign_upi
+whatsapp,"Are we still meeting at 6 PM near Metro Station gate 2?",0,benign_personal
+email,"Google Calendar Notification: Cyber Hygiene Workshop starts in 30 minutes.",0,benign_appointment
+sms,"SBI Alert: Please ignore calls or SMS asking you to update KYC through unverified links. Always visit your nearest branch or YONO app.",0,benign_awareness
+whatsapp,"Got the parcel from reception, thank you!",0,benign_personal
+email,"Order Confirmed: Your train meal booking for Coach A1 Seat 18 is confirmed.",0,benign_travel
+sms,"Canara Bank: INR 2,100.00 debited from A/c XX7712 at BigBasket. Available balance INR 19,440.",0,benign_bank_alert
+whatsapp,"Let's split the dinner bill 450 each when we meet tomorrow.",0,benign_personal
+email,"Password Changed Successfully: Your GitHub account password was updated 2 minutes ago. If this was you, ignore this email.",0,benign_security_notice
+sms,"Paytm: Cashback of INR 25 credited to your wallet for electricity bill payment.",0,benign_upi
+whatsapp,"Class cancelled for 2 PM today due to faculty seminar. Next lecture is Friday 10 AM.",0,benign_education
+email,"Welcome to CyberSafe! Your saved check history stays private under your signed-in account.",0,benign_tech
+sms,"PNB: Standing instruction of INR 3,500 executed towards SIP Mutual Fund.",0,benign_bank_alert
+whatsapp,"Please send the PDF assignment before 5 PM so we can submit on time.",0,benign_education
+email,"Train Reservation Chart Prepared for 20-Dec-2026. Check your coach position inside the NTES app.",0,benign_travel
+sms,"Delhivery: Package out for delivery. Track live status inside the Delhivery app.",0,benign_delivery
+whatsapp,"Did you reach home? Text once you're back.",0,benign_personal
+email,"System Notice: Scheduled database maintenance completed without downtime.",0,benign_tech
+sms,"UIDAI Alert: Lock your Aadhaar biometrics anytime via the official mAadhaar app for extra safety.",0,benign_awareness
+whatsapp,"Thanks for helping with the presentation graphs earlier!",0,benign_work
+sms,"URGET: Your SBI YONO account will be blocked today! Update KYC immediately within 2 hours at https://sbi-kyc-update-verify.xyz/login and confirm OTP.",1,scam_kyc_otp
+sms,"Dear HDFC customer, your PAN card KYC expired. Account suspended tonight unless you verify net banking and OTP here: http://bit.ly/3xKycUrgentSbi",1,scam_kyc_link
+whatsapp,"Congratulations! You have won INR 25,00,000 in KBC Lucky Draw lottery! Pay processing fee INR 5,500 or scan QR code to claim prize now.",1,scam_lottery_qr
+sms,"BESCOM FINAL NOTICE: Your electricity will be disconnected tonight at 9:30 PM because previous bill is not updated. Call officer 9876543210 immediately.",1,scam_utility_urgency
+whatsapp,"TRAI WARNING: All SIM numbers on your Aadhaar will be deactivated within 2 hours due to illegal activity. Press 9 or talk to Cyber Police Digital Arrest desk.",1,scam_digital_arrest
+sms,"Your ICICI debit card has been frozen. Share your 6-digit OTP and card CVV with customer care executive to unlock immediately.",1,scam_otp_theft
+whatsapp,"Earn Rs 5,000 to Rs 8,000 daily! Work from home part-time job—just like YouTube videos and complete Telegram tasks. No experience needed!",1,scam_job_task
+email,"Reserve Bank of India Notification: Your unclaimed reward of Rs 4,50,000 is ready. Deposit refundable fee via Google Play gift card to release funds.",1,scam_authority_fee
+sms,"Paytm KYC expired! Your wallet will be blocked today. Complete update at https://paytrn-cashback-reward.xyz/claim-upi and enter UPI PIN to receive Rs 2,000.",1,scam_qr_upi_pin
+whatsapp,"Hi, I accidentally sent Rs 15,000 to your Google Pay. I am sending a QR code—scan the QR and enter your UPI PIN to receive refund receipt.",1,scam_qr_refund
+email,"Customs Department Notice: Your India Post parcel containing illegal items is seized. CBI & Narcotics digital arrest warrant issued unless fine paid immediately.",1,scam_digital_arrest
+sms,"Congratulations! Your mobile number is selected as lucky winner of iPhone 16 Pro cash prize. Click https://tinyurl.com/hdfc-bonus-claim to pay registration fee.",1,scam_prize_shortener
+whatsapp,"HR Department Hiring: Earn INR 3,500 per day rating hotels from home. Join our Telegram task group now—daily payout guaranteed!",1,scam_job_task
+sms,"URGENT: Your Aadhaar number and PAN card are suspended. Update KYC details immediately within 1 hour or face legal action: https://uida1-aadhar-update.buzz/confirm",1,scam_kyc_urgency
+email,"Income Tax Refund Approved: INR 18,450 pending. Enter bank account number, IFSC code, and ATM PIN at http://192.168.45.12/icici/netbanking/login.php",1,scam_tax_ip
+sms,"BlueDart Courier: Package held due to incomplete address. Pay customs duty fee Rs 25 at https://bluedart-parcel-redelivery-fee.xyz/track within 24 hours.",1,scam_courier_fee
+whatsapp,"Double your money in 48 hours! 100% guaranteed profit crypto investment scheme—zero risk investment. Send Rs 10,000 today!",1,scam_investment
+sms,"Instant loan approved! Pre-approved loan up to Rs 5,00,000 at 0% interest with no documents. Install KYC app: https://instant-loan-0-interest-approved.loan/apply.apk",1,scam_loan_apk
+email,"Your Microsoft 365 account will be deactivated today. Confirm your password and passcode immediately to avoid permanent deletion.",1,scam_account_phish
+sms,"Dear Axis Bank user, verify your net banking and share OTP now to stop unauthorized transaction of INR 49,999.",1,scam_otp_theft
+whatsapp,"Hello, I am your bank manager calling regarding KYC pending. Please provide your debit card number, card expiry, and CVV to update.",1,scam_card_harvest
+sms,"Last warning: Your FASTag will be blacklisted today. Update KYC immediately via https://axis-fastag-kyc-blocked.buzz/recharge",1,scam_kyc_link
+whatsapp,"Earn Rs 2,500 daily from home! Subscribe and earn task job—no experience needed. Click https://telegram-daily-income-task-job.top/register",1,scam_job_task
+email,"EPFO Urgent Alert: Your PF withdrawal claim is on hold. Provide bank details and verification code at https://epfo-pf-withdrawal-claim.click/passbook",1,scam_authority_phish
+sms,"MSEDCL Final Warning: Power supply will be disconnected tonight at 10 PM. Pay advance fee immediately or contact electricity board officer.",1,scam_utility_urgency
+whatsapp,"You have won a lucky draw cash prize of Rs 1,00,000 from Flipkart Big Billion! Send Rs 1,999 processing fee to claim your gift.",1,scam_lottery_fee
+sms,"Dear customer, your Kotak credit card reward points worth Rs 9,850 expire today! Claim reward at https://kotak-card-reward-points-expire.top/claim-gift",1,scam_reward_phish
+email,"Cyber Police Case Notice: Arrest warrant issued against your Aadhaar. Stay on video call for digital arrest verification and transfer security deposit.",1,scam_digital_arrest
+whatsapp,"OLX Buyer: I am paying you Rs 12,000 now. Just scan this QR code and enter your UPI PIN to receive money into your bank account.",1,scam_qr_upi_pin
+sms,"SBI Alert: Your net banking passcode expired. Click https://onlinesb1-security-alert.tk/signin and share OTP to restore account access.",1,scam_kyc_otp
+whatsapp,"Guaranteed 100% profit stock market tips! Risk-free profit every week—double your money with our VIP Telegram investment scheme.",1,scam_investment
+sms,"India Post: Your parcel could not be delivered. Update address and pay redelivery fee at https://indiapost-tracking-address-incomplete.click/pay",1,scam_courier_fee
+email,"Delhivery COD Refund: Click https://delhivery-cod-refund-portal.cam/upi-collect and enter your UPI PIN to claim refund of Rs 1,499.",1,scam_qr_refund
+sms,"URGENT: Your PhonePe account is suspended. Complete KYC update in 30 minutes at https://phonep3-kyc-unlock.click/verify or lose wallet balance.",1,scam_kyc_link
+whatsapp,"Part-time work from home: Earn INR 4,000 per day liking Instagram posts. Message HR department hiring manager now!",1,scam_job_task
+sms,"Pre-approved zero interest loan of Rs 2,00,000 credited in 5 minutes! Pay processing fee Rs 999 via gift card to unlock.",1,scam_loan_fee
+email,"Google Account Security Warning: Sign in immediately to verify your password and 6-digit code or your Gmail will be closed in 2 hours.",1,scam_account_phish
+sms,"UIDAI Final Notice: Your Aadhaar will be deactivated today. Update PAN card and Aadhaar number at https://aadhar-update-ekyc-india.tk/upload",1,scam_kyc_urgency
+whatsapp,"Congratulations! You are selected as a winner of Amazon Gift Voucher Rs 50,000. Claim your prize via http://bit.ly/3xKycUrgentSbi",1,scam_prize_shortener
+sms,"IRCTC Refund Pending: Your cancelled ticket refund of Rs 2,840 is ready. Enter bank account number and UPI PIN at https://1rctc-special-refund-desk.xyz/cancel",1,scam_refund_phish
+whatsapp,"CBI Cyber Crime Desk: Your SIM will be blocked in 1 hour for money laundering. Transfer refundable deposit for verification.",1,scam_digital_arrest
+sms,"Canara Bank KYC Pending: Account will be frozen today. Share your ATM PIN and OTP with customer care executive immediately.",1,scam_otp_theft
+email,"NPCI BHIM Cashback: You won Rs 1,500 reward! Scan the QR code and enter your UPI PIN to receive money instantly.",1,scam_qr_upi_pin
+sms,"PNB Urgent: Update net banking password at https://pnb-netbanking-password-reset.gq/webscr within 2 hours or account locked.",1,scam_kyc_link
+whatsapp,"Like and earn Rs 150 per video! Work from home daily earning Rs 3,000 to Rs 6,000—join Telegram task now.",1,scam_job_task
+sms,"Customs Duty Fee Pending: Pay Rs 3,200 immediately for your international gift parcel or face legal action.",1,scam_authority_fee
+email,"HDFC Bank Security Alert: Click http://103.214.68.90:8080/paytm/refund-claim and verify your credit card number and CVV.",1,scam_card_harvest
+sms,"Final Notice from Electricity Board: Meter disconnection scheduled tonight. Call immediately to verify bill payment.",1,scam_utility_urgency
+whatsapp,"Send Rs 500 advance fee to receive your Rs 50,000 pre-approved loan instantly with 0% interest!",1,scam_loan_fee
+sms,"Your GPay scratch card reward Rs 4,999 is unclaimed! Tap https://gpay-scratch-card-reward.surf/claim and enter PIN.",1,scam_prize_upi
+whatsapp,"Dear customer, your WhatsApp verification code was requested. Please share your 6-digit code immediately to prevent account suspension.",1,scam_otp_theft
+email,"Apple ID Locked: Verify your account details and passcode at https://apple-id-locked-verify-india.xyz/recover within 24 hours.",1,scam_account_phish
+sms,"TRAI Notice: Mobile number disconnect tonight due to KYC pending. Call urgent helpline or update Aadhaar now.",1,scam_kyc_urgency
+whatsapp,"100% risk-free investment scheme! Double your money in 7 days—guaranteed return on Rs 5,000 minimum deposit.",1,scam_investment
+sms,"BlueDart Express: Delivery failed. Confirm address and pay Rs 49 fee at https://rb.gy/urgent-bank-kyc",1,scam_courier_shortener
+email,"Reserve Bank Reward Scheme: Claim your unclaimed bonus of Rs 85,000 by providing IFSC code and debit card expiry.",1,scam_authority_fee
+whatsapp,"Work from home job offer: Earn Rs 2,000 daily completing simple tasks. Pay Rs 499 registration fee to start today.",1,scam_job_fee
+sms,"URGENT: Your YONO SBI account is locked. Provide OTP and ATM PIN to customer care immediately to unblock.",1,scam_otp_theft
+whatsapp,"Hello, I sent money by mistake on PhonePe. Send money to claim reversal or enter your UPI PIN on this collect request.",1,scam_qr_refund
+email,"Income Tax Department Warning: Legal action and account freeze within 2 hours unless you verify PAN card and bank details immediately.",1,scam_authority_urgency

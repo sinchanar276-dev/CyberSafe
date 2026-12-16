@@ -25,6 +25,7 @@ import type {
 import { sanitizeFormInput } from '../utils/sanitize';
 import { analyzeUrl } from '../utils/urlAnalyzer';
 import { CyberPanel } from './CyberPanel';
+import { ModelBenchmarkPanel } from './ModelBenchmarkPanel';
 import { RiskIndicator } from './RiskIndicator';
 
 interface UrlCheckerProps {
@@ -247,6 +248,42 @@ export function UrlChecker({ language, copy, onRecordScan }: UrlCheckerProps) {
                     <span>{copy.urlChecker.scaleHigh}</span>
                   </div>
                 </div>
+
+                {result.mlAssessment && (
+                  <div className="pt-4 border-t border-slate-200 dark:border-[#00F0FF]/20 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                      <span className="font-semibold text-slate-900 dark:text-[#00F0FF]">
+                        ML Probability: {result.mlAssessment.percent}%
+                      </span>
+                      <span className="tabular-nums text-slate-500 dark:text-slate-400">
+                        Rule {result.ruleScore ?? result.score} · Hybrid {result.score}
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      {result.mlAssessment.modelName}
+                    </p>
+                    {result.mlAssessment.topSignals.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
+                        {result.mlAssessment.topSignals.map((sig) => {
+                          const isRisk = sig.contribution >= 0;
+                          return (
+                            <span
+                              key={sig.feature}
+                              className={`px-2 py-0.5 text-[11px] font-mono tabular-nums border ${
+                                isRisk
+                                  ? 'border-rose-300 dark:border-[#FF003C]/40 bg-rose-50 dark:bg-[#FF003C]/10 text-rose-800 dark:text-rose-200'
+                                  : 'border-emerald-300 dark:border-emerald-400/40 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
+                              }`}
+                            >
+                              {sig.feature} ({isRisk ? '+' : ''}
+                              {sig.contribution.toFixed(2)})
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <div className="pt-4 border-t border-slate-200 dark:border-[#00F0FF]/20 text-xs text-slate-600 dark:text-slate-300 space-y-1">
                   <div className="font-display font-semibold text-slate-900 dark:text-[#00F0FF]">
@@ -475,6 +512,9 @@ export function UrlChecker({ language, copy, onRecordScan }: UrlCheckerProps) {
           </div>
         </CyberPanel>
       )}
+
+      {/* Reproducible Holdout Model Benchmark */}
+      <ModelBenchmarkPanel mode="url" />
     </div>
   );
 }

@@ -38,11 +38,9 @@ function formatFirebaseAuthError(error: unknown): string {
     case 'auth/network-request-failed':
       return 'Network error while reaching Google Authentication.';
     case 'auth/unauthorized-domain':
-      return 'This domain is not yet authorized in Firebase Authentication settings.';
+      return 'This domain is not yet authorized for Google sign-in.';
     default:
-      return error instanceof Error
-        ? error.message
-        : 'Unable to complete Google sign-in.';
+      return 'Unable to complete Google sign-in. Please try again.';
   }
 }
 
@@ -79,7 +77,7 @@ export function FirebaseProvider({ children }: { children: ReactNode }) {
         if (!active) return;
         setAuthError(
           err instanceof Error
-            ? 'Signed in, but could not sync profile with Cloud Firestore.'
+            ? 'Signed in, but could not sync your account profile.'
             : 'Profile sync error.'
         );
         setCloudUser({
