@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarChart3, ChevronDown, ChevronUp } from 'lucide-react';
+import { BarChart3, ChevronDown, ChevronUp, Download } from 'lucide-react';
 import { formatMlFeatureName, getMlBenchmarks } from '../utils/mlInference';
 import { CyberPanel } from './CyberPanel';
 
@@ -61,19 +61,30 @@ export function ModelBenchmarkPanel({ mode }: ModelBenchmarkPanelProps) {
             </p>
           </div>
 
-          <button
-            type="button"
-            aria-expanded={expanded}
-            onClick={() => setExpanded((prev) => !prev)}
-            className="cyber-clip-sm shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] hover:border-cyan-600 dark:hover:border-[#FCEE0A] text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
-          >
-            <span>{expanded ? 'Hide Benchmark Details' : 'View Holdout Benchmark'}</span>
-            {expanded ? (
-              <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
-            ) : (
-              <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
-            )}
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a
+              href="/cybersafe_datasets.xlsx"
+              download="cybersafe_datasets.xlsx"
+              className="cyber-clip-sm inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-emerald-500/50 dark:border-emerald-400/50 bg-emerald-50/80 dark:bg-emerald-500/10 hover:border-emerald-600 dark:hover:border-emerald-300 text-xs font-mono font-semibold text-emerald-900 dark:text-emerald-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+            >
+              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Download Excel (.xlsx)</span>
+            </a>
+
+            <button
+              type="button"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((prev) => !prev)}
+              className="cyber-clip-sm inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] hover:border-cyan-600 dark:hover:border-[#FCEE0A] text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+            >
+              <span>{expanded ? 'Hide Benchmark Details' : 'View Holdout Benchmark'}</span>
+              {expanded ? (
+                <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
         {expanded && (
