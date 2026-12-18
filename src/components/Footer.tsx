@@ -1,5 +1,6 @@
 import type { ActiveView } from '../types/cybersafe';
 import type { TranslationCopy } from '../data/translations';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface FooterProps {
   onNavigate: (view: ActiveView) => void;
@@ -83,13 +84,16 @@ export function Footer({ onNavigate, copy }: FooterProps) {
             </ul>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             <h3 className="text-xs font-display font-bold tracking-wide text-slate-900 dark:text-[#00F0FF]">
               {copy.footer.noticeHeading}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {copy.footer.noticeBody}
             </p>
+            <div>
+              <PWAInstallButton />
+            </div>
           </div>
         </div>
 

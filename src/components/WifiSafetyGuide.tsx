@@ -632,7 +632,7 @@ export function WifiSafetyGuide({ language, copy }: WifiSafetyGuideProps) {
                         }
                         placeholder={copy.wifiGuide.ssidPlaceholder}
                         spellCheck={false}
-                        className="w-full cyber-clip-sm border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] px-3.5 py-2.5 text-sm font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                        className="w-full cyber-clip-sm border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] px-3.5 py-2.5 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
                       />
                     </div>
 

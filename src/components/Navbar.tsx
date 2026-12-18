@@ -53,7 +53,7 @@ export function Navbar({
     language === 'hi' ? 'साइबर हेल्पलाइन' : language === 'kn' ? 'ಸೈಬರ್ ಸಹಾಯವಾಣಿ' : 'Cyber Helpline';
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#0A0A12]/95 backdrop-blur-md border-b border-cyan-600/30 dark:border-[#00F0FF]/40">
+    <header className="sticky top-0 z-40 w-full pt-[env(safe-area-inset-top)] bg-white/95 dark:bg-[#0A0A12]/95 backdrop-blur-md border-b border-cyan-600/30 dark:border-[#00F0FF]/40">
       {/* Row 1: Brand + Direct Helpline Quick-Access + Right-side Utilities & Emergency CTA */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand Wordmark */}

@@ -1,4 +1,11 @@
-import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import {
+  getRedirectResult,
+  onAuthStateChanged,
+  signInWithPopup,
+  signInWithRedirect,
+  signOut,
+  type User,
+} from 'firebase/auth';
 import {
   createContext,
   useCallback,
@@ -53,6 +60,15 @@ export function FirebaseProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+
+    getRedirectResult(auth).catch((err) => {
+      if (!active) return;
+      const formatted = formatFirebaseAuthError(err);
+      if (formatted) {
+        setAuthError(formatted);
+      }
+    });
+
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
       if (!active) return;
       setFirebaseUser(fbUser);
@@ -103,9 +119,33 @@ export function FirebaseProvider({ children }: { children: ReactNode }) {
   const signInWithGoogle = useCallback(async () => {
     setAuthError(null);
     setAuthBusy(true);
+    const isStandaloneIos =
+      typeof window !== 'undefined' &&
+      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+
     try {
+      if (isStandaloneIos) {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : '';
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectErr) {
+          setAuthError(formatFirebaseAuthError(redirectErr));
+          return;
+        }
+      }
       setAuthError(formatFirebaseAuthError(err));
     } finally {
       setAuthBusy(false);

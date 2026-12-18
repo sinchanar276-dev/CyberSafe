@@ -289,7 +289,7 @@ export function SecurityPortal({
                     value={adminPasscode}
                     onChange={(e) => setAdminPasscode(e.target.value)}
                     autoComplete="current-password"
-                    className="w-full cyber-clip-sm border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                    className="w-full cyber-clip-sm border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] px-4 py-2.5 text-base sm:text-sm font-mono text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
                   />
                 </div>
 
@@ -310,7 +310,7 @@ export function SecurityPortal({
                       value={adminConfirmPasscode}
                       onChange={(e) => setAdminConfirmPasscode(e.target.value)}
                       autoComplete="new-password"
-                      className="w-full cyber-clip-sm border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                      className="w-full cyber-clip-sm border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] px-4 py-2.5 text-base sm:text-sm font-mono text-slate-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
                     />
                   </div>
                 )}

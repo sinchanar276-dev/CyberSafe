@@ -195,7 +195,7 @@ export function MessageAnalyzer({
             value={messageText}
             onChange={(e) => setMessageText(e.target.value)}
             placeholder={copy.messageAnalyzer.placeholder}
-            className="w-full min-w-0 cyber-clip-sm border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] px-3 sm:px-4 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+            className="w-full min-w-0 cyber-clip-sm border border-slate-300 dark:border-[#00F0FF]/45 bg-slate-50 dark:bg-[#0A0A12] px-3 sm:px-4 py-3 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
